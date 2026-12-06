@@ -98,7 +98,8 @@ function syncLightRadii(document, updateData) {
     if (!isRmuActive) {
         // UX AUTO-SYNC: If the GM just disabled RMU settings (e.g., unchecked Environmental)
         // and set the tier to "None", return the radii to zero to turn the light off.
-        const wasRmuActive = currentFlags.isConstant || currentFlags.isMagical || currentFlags.isUtter || (currentFlags.baseIllumination !== undefined && currentFlags.baseIllumination !== -1);
+        const currentTier = Number.parseInt(currentFlags.baseIllumination ?? -1, 10);
+        const wasRmuActive = currentFlags.isConstant || currentFlags.isMagical || currentFlags.isUtter || (!Number.isNaN(currentTier) && currentTier !== -1);
 
         if (wasRmuActive) {
             if (isToken) {
